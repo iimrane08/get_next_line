@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:55:08 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/21 21:01:36 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/22 11:26:27 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,14 @@
 # include <unistd.h>
 # include <stdlib.h>
 
+#ifndef BUFFER_SIZE
+# define BUFFER_SIZE 4
+# endif
+
 char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
 char	*ft_strcat(char *dest, char *src);
+char	*ft_strdup(char *str);
+char	*ft_strjoin(char *s1, char *s2);
 
 #endif
