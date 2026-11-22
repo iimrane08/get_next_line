@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:55:08 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/21 17:22:11 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/21 21:01:36 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,4 +20,4 @@ char	*get_next_line(int fd);
 size_t	ft_strlen(const char *str);
 char	*ft_strcat(char *dest, char *src);
 
-# endif
+#endif

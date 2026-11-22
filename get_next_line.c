@@ -6,11 +6,10 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:57:15 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/19 08:57:16 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/21 21:03:32 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-char *get_next_line(int fd)
+char	*get_next_line(int fd)
 {
-    
 }
