@@ -6,96 +6,77 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:54:12 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/21 21:10:16 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/22 23:21:34 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-size_t	ft_strlen(const char *str)
+size_t	ft_strlen(const char *s)
 {
 	size_t	i;
 
 	i = 0;
-	if (!str)
+	if (!s)
 		return (0);
-	while (str[i])
+	while (s[i])
 		i++;
 	return (i);
 }
-
-char	*ft_strcat(char *dest, char *src)
+char *ft_strdup(const char *s)
 {
-	int	i;
-	int	len;
-
-	if (!src)
-		return (dest);
-	len = ft_strlen(dest);
-	i = 0;
-	while (src[i])
-	{
-		dest[len + i] = src[i];
-		i++;
-	}
-	return (dest);
-}
-
-char	*ft_strdup(char *str)
-{
-	char	*dup;
-	int		i;
-
-	i = 0;
-	dup = malloc(ft_strlen(str) + 1);
-	if (!dup)
+	char	*new;
+	size_t	i;
+	
+	new = malloc(ft_strlen(s) + 1);
+	if (!new)
 		return (NULL);
-	while (str[i])
+	i = 0;
+	while (s[i])
 	{
-		dup[i] = str[i];
+		new[i] = s[i];
 		i++;
 	}
-	dup[i] = '\0';
-	return (dup);
+	new[i] = '\0';
+	return (new);
 }
 
-char	*ft_strjoin(char *s1, char *s2)
+
+char	*ft_strjoin(char *stach, char *buffer)
 {
 	char	*new;
 	size_t	i;
 
-	if (!s2)
+	if (!buffer)
 		return (NULL);
-	new = malloc((ft_strlen(s1) + ft_strlen(s2) + 1));
+	new = malloc((ft_strlen(stach) + ft_strlen(buffer) + 1));
 	if (!new)
 	{
-		free(s1);
+		free(buffer);
 		return (NULL);
 	}
 	i = 0;
-	while (s1[i])
+	while (stach[i])
 	{
-		new[i] = s1[i];
+		new[i] = stach[i];
 		i++;
 	}
-	free(s1);
+	free(buffer);
 	new[i] = '\0';
-	new = ft_strcat(new, s2);
+	new = ft_strcat(new, buffer);
 	return (new);
 }
-char	*ft_strchr(const char *str, int c)
+char	*ft_strchr(const char *s, int c)
 {
 	int	i;
 	
-	if (!str)
+	if (!s)
 		return (NULL);
-	while (str[i])
+	while (s[i])
 	{
-		if (str[i] == c)
-			return (&str[i]);
+		if (s[i] == c)
+			return (&s[i]);
 		i++;
 	}
-	if (str[i] == (char)c)
-		return (&str[i]);
 	return (NULL);
 }
