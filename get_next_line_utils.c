@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:54:12 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/22 23:21:34 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/23 12:41:19 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,11 +23,30 @@ size_t	ft_strlen(const char *s)
 		i++;
 	return (i);
 }
-char *ft_strdup(const char *s)
+
+char	*ft_strchr(char *s, int c)
+{
+	int	i;
+
+	if (!s)
+		return (NULL);
+	i = 0;
+	while (s[i])
+	{
+		if (s[i] == c)
+			return (&s[i]);
+		i++;
+	}
+	return (NULL);
+}
+
+char	*ft_strdup(const char *s)
 {
 	char	*new;
 	size_t	i;
-	
+
+	if (!s)
+		return (NULL);
 	new = malloc(ft_strlen(s) + 1);
 	if (!new)
 		return (NULL);
@@ -41,42 +60,28 @@ char *ft_strdup(const char *s)
 	return (new);
 }
 
-
-char	*ft_strjoin(char *stach, char *buffer)
+char	*ft_strjoin(char *stash, char *buffer)
 {
 	char	*new;
 	size_t	i;
+	size_t	j;
 
-	if (!buffer)
-		return (NULL);
-	new = malloc((ft_strlen(stach) + ft_strlen(buffer) + 1));
+	new = malloc(ft_strlen(stash) + ft_strlen(buffer) + 1);
 	if (!new)
 	{
-		free(buffer);
+		free(stash);
 		return (NULL);
 	}
 	i = 0;
-	while (stach[i])
+	while (stash && stash[i])
 	{
-		new[i] = stach[i];
+		new[i] = stash[i];
 		i++;
 	}
-	free(buffer);
+	j = 0;
+	while (buffer[j])
+		new[i++] = buffer[j++];
 	new[i] = '\0';
-	new = ft_strcat(new, buffer);
+	free(stash);
 	return (new);
-}
-char	*ft_strchr(const char *s, int c)
-{
-	int	i;
-	
-	if (!s)
-		return (NULL);
-	while (s[i])
-	{
-		if (s[i] == c)
-			return (&s[i]);
-		i++;
-	}
-	return (NULL);
 }
