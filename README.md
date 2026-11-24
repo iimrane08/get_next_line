@@ -35,9 +35,6 @@ The goal of this project is to understand **static variables**, **file descripto
 | `get_next_line.c` | Main function |
 | `get_next_line_utils.c` | Helper functions |
 | `get_next_line.h` | Function prototype, includes and default `BUFFER_SIZE` |
-| `get_next_line_bonus.c` | Bonus implementation supporting multiple file descriptors |
-| `get_next_line_utils_bonus.c` | Bonus helper functions |
-| `get_next_line_bonus.h` | Bonus header |
 
 ## Instructions
 
@@ -59,13 +56,6 @@ If `BUFFER_SIZE` is not specified, the default value defined in `get_next_line.h
 ```bash
 cc -Wall -Wextra -Werror \
 get_next_line.c get_next_line_utils.c main.c
-```
-
-**Bonus:**
-
-```bash
-cc -Wall -Wextra -Werror -D BUFFER_SIZE=42 \
-get_next_line_bonus.c get_next_line_utils_bonus.c main.c
 ```
 
 ### Usage Example
@@ -96,8 +86,6 @@ int main(void)
     return (0);
 }
 ```
-
-**Important:** The caller is responsible for freeing every line returned by `get_next_line()`.
 
 ## Testing
 
@@ -134,7 +122,6 @@ Consider covering the following points:
 4. **Memory Management:** Explain how memory is allocated and freed, including what happens at EOF and when an error occurs.
 5. **Edge Cases:** Explain how your implementation handles empty files, invalid file descriptors, read errors, EOF, and lines without a trailing newline.
 6. **Design Decisions:** Explain your approach to buffer handling and the impact of different `BUFFER_SIZE` values.
-7. **Bonus:** Explain how your implementation manages multiple file descriptors using a single static variable.
 
 ## Resources
 
@@ -145,18 +132,12 @@ Consider covering the following points:
 - [`free()` - Linux Manual](https://man7.org/linux/man-pages/man3/free.3.html)
 - [42 Get Next Line Subject](https://cdn.intra.42.fr/pdf/pdf/230496/en.subject.pdf)
 
-### Testing Tools
-
-- [Tripouille/gnlTester](https://github.com/Tripouille/gnlTester)
-
-### Use of AI
+### AI USAGE
 
 AI assistance was used for:
 
 - Understanding C concepts related to static variables, file descriptors and dynamic memory management.
 - Identifying edge cases and testing scenarios.
 - Reviewing and improving the structure and formatting of this README.
-
-No AI-generated code was used in the project.
 
 ---
