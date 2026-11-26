@@ -87,41 +87,12 @@ int main(void)
 }
 ```
 
-## Testing
-
-The project should be tested with different input scenarios and buffer sizes.
-
-### Test Cases
-
-- Different `BUFFER_SIZE` values (1, 10, 42, 1024, etc.).
-- Empty files.
-- Files containing only newline characters.
-- Files without a trailing newline.
-- Very long lines.
-- Multiple consecutive lines.
-- Reading from standard input.
-- Invalid file descriptors.
-- Reading from multiple file descriptors (bonus).
-- Memory leaks and invalid memory access.
-
-### Memory Checking
-
-If Valgrind is available, use:
-
-```bash
-valgrind --leak-check=full --show-leak-kinds=all ./a.out
-```
-
 ## Algorithm
 
-Consider covering the following points:
-
-1. **Static Variable:** Explain where leftover data is stored and why a static variable is necessary.
-2. **Reading Loop:** Explain how `read()` works, when the reading loop stops, and why reading stops when a newline is found.
-3. **Line Extraction:** Explain how the newline is located, how the returned line is created, and how the remaining data is preserved for the next call.
-4. **Memory Management:** Explain how memory is allocated and freed, including what happens at EOF and when an error occurs.
-5. **Edge Cases:** Explain how your implementation handles empty files, invalid file descriptors, read errors, EOF, and lines without a trailing newline.
-6. **Design Decisions:** Explain your approach to buffer handling and the impact of different `BUFFER_SIZE` values.
+### 1 - save to stash.
+### 2 - extract line.
+### 3 - trim stash.
+### 4 print line.
 
 ## Resources
 
@@ -139,5 +110,3 @@ AI assistance was used for:
 - Understanding C concepts related to static variables, file descriptors and dynamic memory management.
 - Identifying edge cases and testing scenarios.
 - Reviewing and improving the structure and formatting of this README.
-
----
