@@ -93,6 +93,7 @@ int main(void)
 ### 2 - extract line.
 ### 3 - trim stash.
 ### 4 print line.
+### loop until not new line found.
 
 ## Resources
 
