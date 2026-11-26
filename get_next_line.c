@@ -6,7 +6,7 @@
 /*   By: aisabri <aisabri@student.1337.ma>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/19 08:57:15 by aisabri           #+#    #+#             */
-/*   Updated: 2026/11/23 18:28:10 by aisabri          ###   ########.fr       */
+/*   Updated: 2026/11/26 10:37:12 by aisabri          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,9 +22,10 @@ static char	*free_and_null(char *a, char *b)
 static char	*read_to_stash(int fd, char *stash)
 {
 	char	*buff;
+	char	*check;
 	ssize_t	bytes;
 
-	buff = malloc(BUFFER_SIZE + 1);
+	buff = malloc((size_t)BUFFER_SIZE + 1);
 	if (!buff)
 		return (free_and_null(stash, NULL));
 	bytes = 1;
@@ -36,9 +37,10 @@ static char	*read_to_stash(int fd, char *stash)
 		if (bytes == 0)
 			break ;
 		buff[bytes] = '\0';
-		stash = ft_strjoin(stash, buff);
-		if (!stash)
+		check = ft_strjoin(stash, buff);
+		if (!check)
 			return (free_and_null(buff, NULL));
+		stash = check;
 	}
 	free(buff);
 	return (stash);
